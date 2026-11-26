@@ -359,20 +359,15 @@ document.addEventListener('error', function(e){
   .series[href*="p=toco"] .series-grid img{aspect-ratio:719 / 509}
   .series[href*="p=rv"] .series-grid,
   .series[href*="p=baroll"] .series-grid,
-  .series[href*="p=toaster"] .series-grid{align-items:center}
-  .series[href*="p=rv"] .series-grid img,
-  .series[href*="p=baroll"] .series-grid img,
-  .series[href*="p=toaster"] .series-grid img{
-    aspect-ratio:719 / 936;object-fit:contain;
-  }
-  .series[href*="p=rv"] .series-grid figure + figure img,
-  .series[href*="p=baroll"] .series-grid figure + figure img,
-  .series[href*="p=toaster"] .series-grid figure + figure img{aspect-ratio:auto}
+  .series[href*="p=toaster"] .series-grid,
+  .series[href*="p=kuaidi"] .series-grid{grid-template-columns:1fr}
+  .series[href*="p=rv"] .series-grid figure,
+  .series[href*="p=baroll"] .series-grid figure,
+  .series[href*="p=toaster"] .series-grid figure,
+  .series[href*="p=kuaidi"] .series-grid figure{max-width:1100px;margin:0 auto}
   .series[href*="p=zhibai"] .series-grid img{aspect-ratio:719 / 1080}
   .series[href*="p=wenshan"] .series-grid img{aspect-ratio:719 / 509}
   .series[href*="p=wenshan"] .series-lead img{aspect-ratio:1180 / 834}
-  .series[href*="p=kuaidi"] .series-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .series[href*="p=kuaidi"] .series-grid img{aspect-ratio:375 / 812;object-fit:cover;object-position:top;background:#fff}
 
   /* ---------- 能力 ---------- */
   .cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
@@ -695,12 +690,8 @@ document.addEventListener('error', function(e){
       </div>
       <div class="series-grid">
         <figure>
-          <img src="assets/03-rv-1100.webp" srcset="assets/03-rv-1100.avif 1100w, assets/03-rv-1440.avif 1440w, assets/03-rv.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 48vw" alt="Free Life 房车展板：双形态与内部空间" loading="lazy" decoding="async">
-          <figcaption><span>01</span>展板 · 双形态与内部空间</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/03-rv-slide-1100.webp" srcset="assets/03-rv-slide-1100.avif 1100w, assets/03-rv-slide-1440.avif 1440w, assets/03-rv-slide.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 48vw" alt="Free Life 房车产品渲染" loading="lazy" decoding="async">
-          <figcaption><span>02</span>产品渲染 · 行驶 / 驻车态</figcaption>
+          <img src="assets/03-rv-slide-1100.webp" srcset="assets/03-rv-slide-1100.avif 1100w, assets/03-rv-slide-1440.avif 1440w, assets/03-rv-slide.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 1100px" alt="Free Life 房车产品渲染" loading="lazy" decoding="async">
+          <figcaption><span>主图</span>产品渲染 · 行驶 / 驻车态</figcaption>
         </figure>
       </div>
     </a>
@@ -717,12 +708,8 @@ document.addEventListener('error', function(e){
       </div>
       <div class="series-grid">
         <figure>
-          <img src="assets/01-baroll-1100.webp" srcset="assets/01-baroll-1100.avif 1100w, assets/01-baroll-1440.avif 1440w, assets/01-baroll.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 48vw" alt="Baroll 洗衣机展板：三视图与分层拆解" loading="lazy" decoding="async">
-          <figcaption><span>01</span>展板 · 三视图与分层拆解</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/01-baroll-slide-1100.webp" srcset="assets/01-baroll-slide-1100.avif 1100w, assets/01-baroll-slide-1440.avif 1440w, assets/01-baroll-slide.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 48vw" alt="Baroll 洗衣机产品渲染" loading="lazy" decoding="async">
-          <figcaption><span>02</span>产品渲染 · 机身与洗涤球</figcaption>
+          <img src="assets/01-baroll-slide-1100.webp" srcset="assets/01-baroll-slide-1100.avif 1100w, assets/01-baroll-slide-1440.avif 1440w, assets/01-baroll-slide.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 1100px" alt="Baroll 洗衣机产品渲染" loading="lazy" decoding="async">
+          <figcaption><span>主图</span>产品渲染 · 机身与洗涤球</figcaption>
         </figure>
       </div>
     </a>
@@ -739,12 +726,8 @@ document.addEventListener('error', function(e){
       </div>
       <div class="series-grid">
         <figure>
-          <img src="assets/02-toaster-1100.webp" srcset="assets/02-toaster-1100.avif 1100w, assets/02-toaster-1440.avif 1440w, assets/02-toaster.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 48vw" alt="早安吐司机展板：防烫结构与三视图" loading="lazy" decoding="async">
-          <figcaption><span>01</span>展板 · 防烫结构与三视图</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/02-toaster-slide-1100.webp" srcset="assets/02-toaster-slide-1100.avif 1100w, assets/02-toaster-slide-1440.avif 1440w, assets/02-toaster-slide.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 48vw" alt="早安吐司机产品渲染" loading="lazy" decoding="async">
-          <figcaption><span>02</span>产品渲染 · 黑白撞色</figcaption>
+          <img src="assets/02-toaster-slide-1100.webp" srcset="assets/02-toaster-slide-1100.avif 1100w, assets/02-toaster-slide-1440.avif 1440w, assets/02-toaster-slide.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 1100px" alt="早安吐司机产品渲染" loading="lazy" decoding="async">
+          <figcaption><span>主图</span>产品渲染 · 黑白撞色</figcaption>
         </figure>
       </div>
     </a>
@@ -862,28 +845,8 @@ document.addEventListener('error', function(e){
       </div>
       <div class="series-grid">
         <figure>
-          <img src="assets/kuaidi-01-1100.webp" srcset="assets/kuaidi-01-560.avif 560w, assets/kuaidi-01-1100.avif 1100w" sizes="(max-width:640px) 44vw, (max-width:900px) calc(50vw - 30px), 29vw" alt="方便快递 APP 启动页" loading="lazy" decoding="async">
-          <figcaption><span>01</span>启动页 · 品牌心智</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/kuaidi-02-1100.webp" srcset="assets/kuaidi-02-560.avif 560w, assets/kuaidi-02-1100.avif 1100w" sizes="(max-width:640px) 44vw, (max-width:900px) calc(50vw - 30px), 29vw" alt="方便快递 APP 首页" loading="lazy" decoding="async">
-          <figcaption><span>02</span>首页 · 高频入口</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/kuaidi-03-1100.webp" srcset="assets/kuaidi-03-560.avif 560w, assets/kuaidi-03-1100.avif 1100w" sizes="(max-width:640px) 44vw, (max-width:900px) calc(50vw - 30px), 29vw" alt="方便快递 APP 运费计算页" loading="lazy" decoding="async">
-          <figcaption><span>03</span>运费计算 · 结果联动</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/kuaidi-04-1100.webp" srcset="assets/kuaidi-04-560.avif 560w, assets/kuaidi-04-1100.avif 1100w" sizes="(max-width:640px) 44vw, (max-width:900px) calc(50vw - 30px), 29vw" alt="方便快递 APP 物流详情页" loading="lazy" decoding="async">
-          <figcaption><span>04</span>物流详情 · 时间轴</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/kuaidi-05-1100.webp" srcset="assets/kuaidi-05-560.avif 560w, assets/kuaidi-05-1100.avif 1100w" sizes="(max-width:640px) 44vw, (max-width:900px) calc(50vw - 30px), 29vw" alt="方便快递 APP 登录注册页" loading="lazy" decoding="async">
-          <figcaption><span>05</span>登录注册 · 双入口</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/kuaidi-06-1100.webp" srcset="assets/kuaidi-06-560.avif 560w, assets/kuaidi-06-1100.avif 1100w" sizes="(max-width:640px) 44vw, (max-width:900px) calc(50vw - 30px), 29vw" alt="方便快递 APP 个人中心页" loading="lazy" decoding="async">
-          <figcaption><span>06</span>个人中心 · 全周期</figcaption>
+          <img src="assets/kuaidi-hero-1100.webp" srcset="assets/kuaidi-hero-1100.avif 1100w, assets/kuaidi-hero-1440.avif 1440w, assets/kuaidi-hero.avif 1600w" sizes="(max-width:900px) calc(100vw - 48px), 1100px" alt="方便快递 APP 三端界面总览" loading="lazy" decoding="async">
+          <figcaption><span>主图</span>界面总览 · 三端主场景</figcaption>
         </figure>
       </div>
     </a>

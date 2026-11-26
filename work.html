@@ -143,6 +143,19 @@ document.addEventListener('error', function(e){
   .plates{display:grid;gap:clamp(34px,5.5vh,62px)}
   .plate-note{margin:0 0 clamp(22px,3vh,32px);max-width:62ch;font-size:13px;line-height:1.85;color:#9C9C9C}
 
+  /* ---------- 展示海报与提案 ---------- */
+  .plates.poster{max-width:880px}
+  .plates.deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+  .plates.deck .board img{aspect-ratio:16 / 9;object-fit:cover;background:#0E0E0F}
+  .plates.deck .board figcaption{margin-top:10px;font-size:10.5px}
+  .deck-dl{
+    display:inline-flex;align-items:center;gap:8px;
+    margin:0 0 clamp(24px,3.4vh,38px);padding:9px 18px;
+    border:1px solid rgba(255,255,255,.24);border-radius:999px;
+    font-size:12px;color:#E8E8E5;transition:.25s;
+  }
+  .deck-dl:hover{background:#EDEDED;color:#0A0A0B;border-color:#EDEDED}
+
   /* ---------- 研究背景 ---------- */
   .research{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,38px)}
   .research-item{padding-top:15px;border-top:1px solid var(--line)}
@@ -271,6 +284,7 @@ document.addEventListener('error', function(e){
     .board figcaption{flex-direction:column;gap:6px}
     .next{padding:22px}
     .next .arrow{width:46px;height:46px}
+    .plates.deck{grid-template-columns:1fr}
   }
   @media (max-width:640px){
     .spec-cols{grid-template-columns:1fr}
@@ -343,6 +357,25 @@ document.addEventListener('error', function(e){
       <h2 id="plateTitle">完整图版</h2>
       <p class="plate-note" id="plateNote" hidden></p>
       <div class="plates" id="plates"></div>
+    </div>
+  </section>
+
+  <section class="s" id="posterSec" hidden>
+    <div class="s-side"><b>04</b><span>海报 / POSTER</span></div>
+    <div class="s-body">
+      <h2>界面设计展示海报</h2>
+      <p class="plate-note">一张海报读完整个项目：三类用户、六屏界面与设计规范。点击可放大。</p>
+      <div class="plates poster" id="poster"></div>
+    </div>
+  </section>
+
+  <section class="s" id="deckSec" hidden>
+    <div class="s-side"><b>05</b><span>提案 / DECK</span></div>
+    <div class="s-body">
+      <h2>设计提案 · 16 页</h2>
+      <p class="plate-note">从设计概述、用户画像、视觉与控件规范，到六个核心页面的完整汇报。点击任意一页可放大。</p>
+      <a class="deck-dl" href="assets/kuaidi-deck.pdf" download>下载完整提案 PDF ↓</a>
+      <div class="plates deck" id="deck"></div>
     </div>
   </section>
 
@@ -573,6 +606,25 @@ document.addEventListener('error', function(e){
         {src:'assets/kuaidi-05.jpg', cap:'登录注册　多维入口 · 手机号与微信'},
         {src:'assets/kuaidi-06.jpg', cap:'个人中心　全周期管理 · 订单与服务'}
       ],
+      poster:{src:'assets/kuaidi-poster.webp', cap:'界面设计展示海报　三类用户 · 六屏界面 · 设计规范'},
+      deck:[
+        {src:'assets/kuaidi-deck-01.webp', cap:'封面　方便快递 APP UI 设计'},
+        {src:'assets/kuaidi-deck-02.webp', cap:'目录　汇报结构'},
+        {src:'assets/kuaidi-deck-03.webp', cap:'设计概述　项目背景与目标'},
+        {src:'assets/kuaidi-deck-04.webp', cap:'产品定位与核心功能'},
+        {src:'assets/kuaidi-deck-05.webp', cap:'目标用户画像与设计推导'},
+        {src:'assets/kuaidi-deck-06.webp', cap:'设计标准与视觉规范'},
+        {src:'assets/kuaidi-deck-07.webp', cap:'设计标准尺寸与适配策略'},
+        {src:'assets/kuaidi-deck-08.webp', cap:'颜色规范与品牌色彩体系'},
+        {src:'assets/kuaidi-deck-09.webp', cap:'布局规范与 8pt 栅格原则'},
+        {src:'assets/kuaidi-deck-10.webp', cap:'控件、字体与 ICON 规范'},
+        {src:'assets/kuaidi-deck-11.webp', cap:'控件规范与按钮交互状态'},
+        {src:'assets/kuaidi-deck-12.webp', cap:'字体规范与信息层级定义'},
+        {src:'assets/kuaidi-deck-13.webp', cap:'核心页面展示　总览'},
+        {src:'assets/kuaidi-deck-14.webp', cap:'启动页 · 首页 · 运费计算'},
+        {src:'assets/kuaidi-deck-15.webp', cap:'物流详情 · 登录 · 个人中心'},
+        {src:'assets/kuaidi-deck-16.webp', cap:'致谢'}
+      ],
       spec:{
         colors:[
           ['主色 · 活力橙','#EE773D'],
@@ -625,6 +677,8 @@ document.addEventListener('error', function(e){
   // 原图宽度（用于 srcset 描述符）
   function fullW(stem){
     if (stem.indexOf('kuaidi-hero') > -1) return 1600;
+    if (stem.indexOf('kuaidi-poster') > -1) return 2000;
+    if (stem.indexOf('kuaidi-deck') > -1) return 1440;
     if (stem.indexOf('kuaidi') > -1) return 1125;
     if (stem.indexOf('toco') > -1) return 2200;
     if (stem.indexOf('rv') > -1 || stem.indexOf('baroll') > -1 || stem.indexOf('toaster') > -1) return 1600;
@@ -706,6 +760,26 @@ document.addEventListener('error', function(e){
     }).join('');
   }
 
+  // 展示海报与提案：图版式渲染
+  function boardFig(b, i, total, sizes){
+    var n = ('0' + (i+1)).slice(-2);
+    var v = vset(b.src);
+    var em = total > 1 ? n + ' / ' + ('0' + total).slice(-2) + '　点击放大' : '点击放大';
+    return '<figure class="board"><img src="' + v.sm + '" srcset="' + v.avSet + '" sizes="' + sizes + '" data-avif="' + v.avFull + '" data-full="' + v.lg + '" alt="' + p.title + ' 图版 ' + n + '" loading="lazy" decoding="async">' +
+      '<figcaption><span>' + b.cap + '</span><em>' + em + '</em></figcaption></figure>';
+  }
+  if (p.poster){
+    document.getElementById('poster').innerHTML =
+      boardFig(p.poster, 0, 1, '(max-width:900px) calc(100vw - 40px), 880px');
+    document.getElementById('posterSec').hidden = false;
+  }
+  if (p.deck){
+    document.getElementById('deck').innerHTML = p.deck.map(function(d,i){
+      return boardFig(d, i, p.deck.length, '(max-width:900px) calc(50vw - 24px), 560px');
+    }).join('');
+    document.getElementById('deckSec').hidden = false;
+  }
+
   document.getElementById('facts').innerHTML = p.facts.map(function(f){
     return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>';
   }).join('');
@@ -747,7 +821,7 @@ document.addEventListener('error', function(e){
   // 图版放大
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
-  document.querySelectorAll('#plates img').forEach(function(img){
+  document.querySelectorAll('#plates img, #poster img, #deck img').forEach(function(img){
     img.addEventListener('click', function(){
       lbImg.srcset = img.dataset.avif || '';
       lbImg.src = img.dataset.full || img.src;
