@@ -148,13 +148,6 @@ document.addEventListener('error', function(e){
   .plates.deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
   .plates.deck .board img{aspect-ratio:16 / 9;object-fit:cover;background:#0E0E0F}
   .plates.deck .board figcaption{margin-top:10px;font-size:10.5px}
-  .deck-dl{
-    display:inline-flex;align-items:center;gap:8px;
-    margin:0 0 clamp(24px,3.4vh,38px);padding:9px 18px;
-    border:1px solid rgba(255,255,255,.24);border-radius:999px;
-    font-size:12px;color:#E8E8E5;transition:.25s;
-  }
-  .deck-dl:hover{background:#EDEDED;color:#0A0A0B;border-color:#EDEDED}
 
   /* ---------- 研究背景 ---------- */
   .research{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,38px)}
@@ -374,7 +367,6 @@ document.addEventListener('error', function(e){
     <div class="s-body">
       <h2>设计提案 · 16 页</h2>
       <p class="plate-note">从设计概述、用户画像、视觉与控件规范，到六个核心页面的完整汇报。点击任意一页可放大。</p>
-      <a class="deck-dl" href="assets/kuaidi-deck.pdf" download>下载完整提案 PDF ↓</a>
       <div class="plates deck" id="deck"></div>
     </div>
   </section>
