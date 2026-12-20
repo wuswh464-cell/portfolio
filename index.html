@@ -471,6 +471,32 @@ document.addEventListener('error', function(e){
   .pf-cell em{font-style:normal;font-size:10px;letter-spacing:.1em;color:#767676}
   .patent-foot .note{margin:0 0 0 auto;font-size:10.5px;color:#767676;letter-spacing:.02em}
 
+  /* ---------- 获奖 ---------- */
+  #award .sec-head{margin-bottom:clamp(18px,2.5vh,28px)}
+  .award-grid{
+    display:grid;grid-template-columns:1.04fr .96fr;
+    gap:clamp(14px,1.6vw,24px);align-items:start;
+  }
+  .award-plate{margin:0;display:flex;flex-direction:column}
+  .award-frame{
+    display:block;overflow:hidden;
+    border:1px solid var(--line);background:#0E0E0F;
+    box-shadow:0 36px 90px rgba(0,0,0,.5);
+  }
+  .award-frame img{
+    display:block;width:100%;height:auto;
+    transition:transform .8s ease,filter .6s ease;
+  }
+  .award-frame:hover img{transform:scale(1.015);filter:brightness(1.05)}
+  .award-plate figcaption{
+    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+    font-size:11px;line-height:1.7;color:var(--muted);
+  }
+  .award-plate figcaption .no{font-size:9px;letter-spacing:.2em;color:var(--accent)}
+  .award-plate figcaption b{font-size:12.5px;font-weight:500;color:#DCDCDC}
+  .award-plate figcaption em{font-style:normal;margin-left:auto;font-size:10px;color:#767676}
+
   /* ---------- 联系 ---------- */
   .contact{border-top:1px solid var(--line);padding:clamp(72px,12vh,140px) clamp(24px,5.5vw,88px) 48px;scroll-margin-top:108px}
   .contact .idx{display:block;font-size:10px;letter-spacing:.22em;color:var(--accent);margin-bottom:clamp(18px,3vh,26px);font-variant-numeric:tabular-nums}
@@ -538,6 +564,7 @@ document.addEventListener('error', function(e){
     .series-grid{grid-template-columns:1fr}
     .series-top .cue{padding:9px 16px;margin-top:2px}
     .patent-grid{grid-template-columns:1fr}
+    .award-grid{grid-template-columns:1fr}
     .patent-plate{box-shadow:0 24px 56px rgba(0,0,0,.45)}
     .patent-foot{flex-direction:column;align-items:flex-start;gap:16px}
     .patent-foot .note{margin-left:0}
@@ -593,6 +620,7 @@ document.addEventListener('error', function(e){
       <nav class="head-nav">
         <a href="#works">作品</a>
         <a href="#patent">专利</a>
+        <a href="#award">获奖</a>
         <a href="#capabilities">能力</a>
         <a href="#contact">联系</a>
         <button class="pill" type="button" data-copy="1695766805@qq.com" title="点击复制邮箱">复制邮箱</button>
@@ -913,10 +941,75 @@ document.addEventListener('error', function(e){
     </div>
   </section>
 
+  <!-- ============ 获奖 ============ -->
+  <section class="section" id="award">
+    <div class="sec-head reveal lg">
+      <span class="idx">03</span>
+      <h2>获奖作品</h2>
+      <span class="en">Award · Visual Communication</span>
+    </div>
+    <p class="patent-lede reveal lg">
+      <b>《愿地球没有战争》</b>——国际和平日主题公益海报。和平标志、战机与儿童面孔三层叠印，把「和平」从符号拉回到具体的人。2023 年 8 月获<b>第 11 届未来设计师 · 全国高校数字艺术设计大赛（NCDA）广西赛区三等奖</b>，作品类别：视觉传达设计。
+    </p>
+
+    <div class="award-grid">
+      <figure class="award-plate reveal md">
+        <a class="award-frame" href="assets/award-peace.webp" target="_blank" rel="noopener" aria-label="查看海报原图">
+          <img src="assets/award-peace-1100.webp" srcset="assets/award-peace-1100.avif 1100w, assets/award-peace-1440.avif 1440w, assets/award-peace.avif 2000w" sizes="(max-width:900px) calc(100vw - 48px), 620px" alt="《愿地球没有战争》国际和平日公益海报" loading="lazy" decoding="async">
+        </a>
+        <figcaption>
+          <span class="no">POSTER 01</span>
+          <b>《愿地球没有战争》</b>
+          <em>国际和平日 · 公益海报</em>
+        </figcaption>
+      </figure>
+
+      <figure class="patent-plate record reveal md">
+        <div class="record-head">
+          <span>CERT. NO. NCDA11SN1145544G1A06401</span>
+          <em>2023.08 广西赛区</em>
+        </div>
+        <a class="record-frame" href="assets/award-ncda.webp" target="_blank" rel="noopener" aria-label="查看获奖证书原图">
+          <img src="assets/award-ncda-1100.webp" srcset="assets/award-ncda-1100.avif 1100w, assets/award-ncda-1440.avif 1440w, assets/award-ncda.avif 2000w" sizes="(max-width:900px) calc(100vw - 100px), 580px" alt="未来设计师大赛广西赛区三等奖证书，作品《愿地球没有战争》，作者董槟源" loading="lazy" decoding="async">
+        </a>
+        <dl class="record-facts">
+          <div><dt>奖项</dt><dd>三等奖</dd></div>
+          <div><dt>参赛组别</dt><dd>专科生组</dd></div>
+          <div><dt>作品类别</dt><dd>视觉传达设计</dd></div>
+          <div><dt>参赛院校</dt><dd>广西信息职业技术学院</dd></div>
+          <div><dt>指导老师</dt><dd>陆冬妮 · 李志雄</dd></div>
+          <div><dt>获奖时间</dt><dd>2023.08</dd></div>
+        </dl>
+        <a class="record-link" href="assets/award-peace.webp" target="_blank" rel="noopener">
+          <span>查看获奖作品</span><em>海报 ↗</em>
+        </a>
+      </figure>
+    </div>
+
+    <div class="patent-foot reveal md">
+      <div class="pf-cell">
+        <span>赛事</span>
+        <b>第 11 届 NCDA</b>
+        <em>Future Designer Awards</em>
+      </div>
+      <div class="pf-cell">
+        <span>赛区</span>
+        <b>广西赛区</b>
+        <em>Guangxi Division</em>
+      </div>
+      <div class="pf-cell">
+        <span>身份</span>
+        <b>作者 · 海报设计</b>
+        <em>Poster Design</em>
+      </div>
+      <p class="note">获奖信息以大赛组委会颁发证书为准</p>
+    </div>
+  </section>
+
   <!-- ============ 能力 ============ -->
   <section class="section" id="capabilities">
     <div class="sec-head reveal lg">
-      <span class="idx">03</span>
+      <span class="idx">04</span>
       <h2>我能做什么</h2>
       <span class="en">Capabilities</span>
     </div>
@@ -952,7 +1045,7 @@ document.addEventListener('error', function(e){
   <!-- ============ 联系 ============ -->
   <section class="contact" id="contact">
     <div class="reveal">
-      <span class="idx">04</span>
+      <span class="idx">05</span>
       <h2>聊聊<em>Contact</em></h2>
       <div class="contact-lines">
         <div>
